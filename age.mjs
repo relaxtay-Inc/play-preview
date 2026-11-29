@@ -2,13 +2,13 @@
 // difficulty of each game - every level stays openable from the game's page. The band is stored on
 // this device (localStorage), never a date of birth, and a grown-up can change it any time.
 export const BANDS = [
-  { id: 'little', name: 'Little kids', ages: '3 to 5', start: 0.4, tint: '#fdeaea', note: 'Tracing, counting, colors. No timers, no losing streaks.',
+  { id: 'little', name: 'Little kids', ages: '3 to 5', start: 0.55, tint: '#fdeaea', note: 'Tracing, counting, colors. No timers, no losing streaks.',
     ic: '<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="27" fill="#e0434a"/><path d="M50 30v53" stroke="#a0272d" stroke-width="4"/><circle cx="39" cy="50" r="4.5" fill="#a0272d"/><circle cx="61" cy="50" r="4.5" fill="#a0272d"/><circle cx="39" cy="66" r="4.5" fill="#a0272d"/><circle cx="61" cy="66" r="4.5" fill="#a0272d"/><path d="M40 25q10-9 20 0" stroke="#a0272d" stroke-width="4" fill="none"/></svg>' },
-  { id: 'kids', name: 'Kids', ages: '6 to 9', start: 0.5, tint: '#fdf3dd', note: 'Arcade and word games start on easy levels, timers off at first.',
+  { id: 'kids', name: 'Kids', ages: '6 to 9', start: 0.65, tint: '#fdf3dd', note: 'Arcade and word games start on easy levels, timers off at first.',
     ic: '<svg viewBox="0 0 100 100"><path d="M50 14 68 38 50 62 32 38z" fill="#e9a52e"/><path d="M50 14v48M32 38h36" stroke="#a8701a" stroke-width="4"/><path d="M50 62q-8 14 2 24" stroke="#a8701a" stroke-width="4" fill="none"/></svg>' },
-  { id: 'tween', name: 'Tweens', ages: '10 to 12', start: 0.75, tint: '#e9f4fb', note: 'Everything unlocked, starting on easy-medium levels.',
+  { id: 'tween', name: 'Tweens', ages: '10 to 12', start: 0.85, tint: '#e9f4fb', note: 'Everything unlocked, starting on easy-medium levels.',
     ic: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#3f8cff" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="#3f8cff"/></svg>' },
-  { id: 'teen', name: 'Teens & adults', ages: '13+', start: 1, tint: '#e6f4f5', note: 'The full library, starting on medium. Hard and expert unlock fast.',
+  { id: 'teen', name: 'Teens & adults', ages: '13+', start: 1.1, tint: '#e6f4f5', note: 'The full library, starting on medium. Hard and expert unlock fast.',
     ic: '<svg viewBox="0 0 100 100"><path d="M50 12l10 20 22 3-16 16 4 22-20-11-20 11 4-22-16-16 22-3z" fill="#017785"/></svg>' },
 ];
 const KEY = 'rp:ageband';

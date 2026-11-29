@@ -2,7 +2,7 @@
 import { GAMES, CATEGORIES, gameById, variantOf, pointsFor } from '/play-preview/catalog.mjs';
 import { artFor } from '/play-preview/art.js';
 import { tierPoints } from '/play-preview/points.mjs';   // points by difficulty (admin settings, Nov 8 2026)
-import { BANDS, getBand, setBand, bandOf, bandLabel, fitsBand, startVariant, diffOf, CHECK, SUN, PLAYIC, INFO } from '/play-preview/age.mjs';   // age-20261128: age bands set starting levels, stored on the device
+import { BANDS, getBand, setBand, bandLabel, startVariant, diffOf, CHECK, SUN, PLAYIC, INFO } from '/play-preview/age.mjs';   // age-20261128: age bands set starting levels, stored on the device
 const V = new URL(import.meta.url).searchParams.get('v') || '1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,11 +98,8 @@ function library(cat, q) {
       return;
     }
     const pop = ['crush', 'colorclash', 'chess', 'solitaire', 'sudoku', 'tiles', 'checkers', 'memory'].map(gameById).filter(g => all.includes(g));
-    const kidBand = band === 'little' || band === 'kids';   /* age-20261128 */
-    const picks = (kidBand ? all.filter(g => fitsBand(g, band)) : pop).slice(0, 6);
-    const pname = (ME && ME.signedIn && ME.name || '').split(' ')[0];
-    body.innerHTML = `<div class="row-h"><h2>${kidBand ? 'Ready for ' + (pname ? esc(pname) : 'you') : 'Picked for you'} <small class="sub">starts at your level</small></h2><span>${band ? esc(bandLabel(band)) : 'all ages'}</span></div><div class="grid">${picks.map(g => tileAt(g, kidBand ? 'starts easy' : null)).join('')}</div>`
-      + (kidBand ? `<div class="expl"><div class="exrow">${CHECK} Every game opens at Level 1 or Easy</div><div class="exrow">${CHECK} Winning a level unlocks the next one</div><div class="exrow">${CHECK} Grown-ups can change the age in Settings</div></div>` : '');
+    const picks = pop.slice(0, 6);   /* age2-20261128 (his steering): every game shows normally; the band only nudges starting levels */
+    body.innerHTML = `<div class="row-h"><h2>Picked for you <small class="sub">starts at your level</small></h2><span>${band ? esc(bandLabel(band)) : 'all ages'}</span></div><div class="grid">${picks.map(g => tileAt(g)).join('')}</div>`;
     body.innerHTML += `<div class="row-h"><h2>Popular</h2><span>${total} games &amp; levels</span></div><div class="strip">${pop.slice(0, 6).map(g => tile(g)).join('')}</div>
       <div class="row-h"><h2>All games</h2><span>${all.length} games</span></div><div class="grid">${all.map(g => tile(g, g.variants.length > 1 ? g.variants.length + ' ' + (g.id === 'crush' ? 'levels' : 'ways to play') + ' · ' + ptsRange(g) + ' pts' : null)).join('')}</div>
       <p class="foot">Relaxtay Play v${esc(ME.version || '')} · Original Relaxtay games. “Plays like” names belong to their owners; these games are not made by or connected to them.</p>`;
@@ -158,7 +155,7 @@ async function gameScreen(gid, vid) {
   const curpill = $('.lpill.rec'); if (curpill && curpill.scrollIntoView) curpill.scrollIntoView({ inline: 'center', block: 'nearest' });
   $('#howto2').addEventListener('click', () => $('#howto').click());
   $('#restart').addEventListener('click', () => start());
-  /* howauto-20261108: the How to play sheet and its voiced video open FIRST; the game, and its points clock (/play-preview/api/play-preview/start), begin only when the player taps Start game or closes the sheet. The ? button opens it again and pauses the game. */
+  /* howauto-20261108: the How to play sheet and its voiced video open FIRST; the game, and its points clock (/play-preview/api/play/start), begin only when the player taps Start game or closes the sheet. The ? button opens it again and pauses the game. */
   const stageEl = $('#stage'), fresh = LASTG !== g.id; LASTG = g.id;
   const howOpts = extra => Object.assign({ variant: v, ptsOf: x => ptsOf(g, x), settings: ME.settings, signedIn: ME.signedIn, kiosk: !!KIOSK, art: artFor(g.id), v: V }, extra);
   const here = () => location.hash.startsWith('#/g/' + g.id) && document.body.contains(stageEl);
@@ -169,13 +166,13 @@ async function gameScreen(gid, vid) {
   const ctx = {
     game: g, variant: v, kiosk: !!KIOSK,
     status: t => { $('#status').textContent = t || ''; },
-    win: async (info = {}) => { if (ended) return; ended = true; const r = await api('/play-preview/api/play-preview/win', { token, game: g.id, variant: v.id, score: info.score }); winSheet(g, v, r, info); },
+    win: async (info = {}) => { if (ended) return; ended = true; const r = await api('/play-preview/api/play/win', { token, game: g.id, variant: v.id, score: info.score }); winSheet(g, v, r, info); },
     lose: (t) => { if (ended) return; ended = true; loseSheet(g, v, t); },
   };
   async function start() {
     if (MOUNTED && MOUNTED.destroy) try { MOUNTED.destroy(); } catch (e) { }
     ended = false; $('#stage').innerHTML = '<div class="skel"></div>'; ctx.status('');
-    const [r, m] = await Promise.all([api('/play-preview/api/play-preview/start', { game: g.id, variant: v.id }), loadGame(g.id).catch(e => { console.error(e); return null; })]); token = r.token || null;
+    const [r, m] = await Promise.all([api('/play-preview/api/play/start', { game: g.id, variant: v.id }), loadGame(g.id).catch(e => { console.error(e); return null; })]); token = r.token || null;
     if (r.error === 'signin') { await refreshMe(); return signGate(location.hash); }   /* signin-20261108 */
     if (r.error === 'off') { $('#stage').innerHTML = '<p class="empty">This game is turned off right now.</p>'; return; }
     if (!m) { $('#stage').innerHTML = '<p class="empty">This game didn’t load. Check the connection and tap New game.</p>'; return; }
@@ -216,24 +213,9 @@ function openAgePicker(onDone, sticky) {
   <div class="bands">${BANDS.map(b => `<button class="band" data-band="${b.id}" type="button"><span class="bic" style="background:${b.tint}">${b.ic}</span><span class="bt"><b>${b.name} · ${b.ages}</b><small>${b.note}</small></span><span class="arr">›</span></button>`).join('')}</div>
   <div class="note agenote">${INFO}<span>Age is only used to pick starting levels, and it's stored on this device - no date of birth. A grown-up can change it any time in Settings, and every level stays openable from the game's page.</span></div></div>`, (el, close, s) => {
     if (sticky) s.dataset.sticky = '1';
-    $$('.band', el).forEach(b => b.addEventListener('click', () => { setBand(b.dataset.band); ageWelcome(b.dataset.band, () => { close(); onDone && onDone(); }, el); }));
+    $$('.band', el).forEach(b => b.addEventListener('click', () => { setBand(b.dataset.band); close(); onDone && onDone(); }));   // age2-20261128: no after-pick popup - pick an age and play
   });
 }
-function ageWelcome(bandId, done, el) {
-  const kid = bandId === 'little' || bandId === 'kids', b = bandOf(bandId);
-  const pname = (ME && ME.signedIn && ME.name || '').split(' ')[0];
-  const picks = games().filter(g => fitsBand(g, bandId)).slice(0, 6);
-  const first = picks[0], fsv = first && startVariant(first, bandId);
-  el.innerHTML = `<div class="agewelcome"><span class="agebadge">${CHECK} ${kid ? 'Age ' + b.ages : esc(b.name)} picked</span>
-  <h1>${kid ? 'Ready for ' + (pname ? esc(pname) : 'you') : 'All set'}</h1>
-  <p>${kid ? 'These games start easy and grow. No timers until they\u2019re winning.' : 'Games start at ' + esc(b.name.toLowerCase()) + ' level now. Every level stays openable.'}</p>
-  <div class="strip">${picks.map(g => tileAt(g, kid ? 'starts easy' : null)).join('')}</div>
-  <div class="sech">How levels work</div>
-  <div class="expl"><div class="exrow">${CHECK} Every game opens at ${bandId === 'teen' ? 'Medium' : bandId === 'tween' ? 'Easy to Medium' : 'Level 1 or Easy'}</div><div class="exrow">${CHECK} Winning a level unlocks the next one</div><div class="exrow">${CHECK} Grown-ups can change the age in Settings</div></div>
-  ${first ? `<a class="bigplay" href="#/g/${first.id}/${fsv.id}" data-go>${PLAYIC} Start with ${esc(first.name)}</a>` : `<button class="bigplay" data-go type="button">${PLAYIC} Start playing</button>`}</div>`;
-  $$('[data-go]', el).forEach(x => x.addEventListener('click', done));
-}
-
 // ---------- rewards ----------
 // Nov 8 2026: a night's points come from the house's real Hostaway price x points per $1 (no fixed $150). No price = "price unavailable".
 let RW = null, REQS = null;
@@ -454,9 +436,7 @@ async function route() {
   }
   window.addEventListener('hashchange', route); route();
   if (!KIOSK && !(ME && ME.kiosk)) setTimeout(() => {   /* age-20261128: one-time "Who's playing?" pick (?welcome=1&band=kids previews the after-pick screen) */
-    const b = getBand(), wp = new URLSearchParams(location.search);
-    if (wp.get('welcome') === '1' && b) modal('<div></div>', (el, close) => ageWelcome(b, () => { close(); route(); }, el));
-    else if (!b && !location.hash.startsWith('#/admin')) openAgePicker(() => route(), true);
+    if (!getBand() && !location.hash.startsWith('#/admin')) openAgePicker(() => route(), true);
   }, 500);
   if ('serviceWorker' in navigator && location.protocol === 'https:') { const had = !!navigator.serviceWorker.controller; Promise.resolve().catch(() => { });
     // A new version took over: reload once to use it (not in the middle of a game; then on the next trip to the library).

@@ -1,4 +1,4 @@
-// keyboard (music2-20261108): part of the Music category. Built from /home/user/tab/work/play-preview/music2/src (engine.js + kit.js + keyboard.js).
+// keyboard (music2-20261108): part of the Music category. Built from /home/user/tab/work/play/music2/src (engine.js + kit.js + keyboard.js).
 // music2-20261108: shared synth engine for the Music category (grown from Music Studio's engine)
 const NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const mf = m => 440 * 2 ** ((m - 69) / 12);

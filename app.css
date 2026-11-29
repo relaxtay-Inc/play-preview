@@ -280,6 +280,4 @@ body{background:#faf4e9}
 }
 
 /* newlook fixes */
-.cat{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 12px}
-.cat small{margin-left:2px}
 .exrow{text-align:left}

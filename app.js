@@ -85,7 +85,7 @@ function library(cat, q) {
   frame('lib', `<button class="agechip" id="agechip" type="button">${band ? CHECK + esc(bandLabel(band)) + ' picked' : 'Who\u2019s playing? Pick an age \u203a'}</button>
   <div class="nhero"><div class="sun"></div><div class="k">${band && band !== 'teen' ? 'Starts at your level' : total + ' ways to play'}</div><h1>${all.length} games.<br>One beach.</h1><p>Puzzles, words, cards, racing and a whole shelf for little kids.</p><a class="go" href="#/g/${gw.id}/${startVariant(gw, band).id}">${PLAYIC} Play something new</a><div class="art">${artFor(gw.id)}</div></div>
   <label class="search">${IC.search}<input id="q" type="search" placeholder="Search ${total} games" aria-label="Search ${total} games" value="${esc(q || '')}" autocomplete="off"></label>
-  <div class="cats" role="list"><button class="cat ${cat ? '' : 'on'}" data-cat="" role="listitem"><span class="dot" style="background:#2fa36b"></span><span>All</span><small>${total}</small></button>${cats.map(c => `<button class="cat ${cat === c.id ? 'on' : ''}" data-cat="${c.id}" role="listitem"><span class="dot" style="background:${CATCOLOR[c.id] || '#017785'}"></span><span>${c.name}</span><small>${c.n}</small></button>`).join('')}</div>
+  <div class="cats" role="list"><button class="cat ${cat ? '' : 'on'}" data-cat="" role="listitem">${IC.all}<span>All</span><small>${total}</small></button>${cats.map(c => `<button class="cat ${cat === c.id ? 'on' : ''}" data-cat="${c.id}" role="listitem">${IC[c.id]}<span>${c.name}</span><small>${c.n}</small></button>`).join('')}</div>
   <div id="libbody"></div>`);
   $('#agechip').addEventListener('click', () => openAgePicker(() => library()));
   const body = $('#libbody');

@@ -1,0 +1,111 @@
+/* Picker A — one shared picker (pill + search popover / phone bottom sheet). Relaxtay, Nov 10 2026 ("pickerA").
+   Added by Tab. Additive: native <select>s stay in the page (hidden) and keep submitting the same values.
+   Turn off for one browser: localStorage.setItem('pkA:off','1'). Remove: delete the pickerA.css/.js lines from the page. */
+:root{--pkA-bg:#fff;--pkA-t:#017785;--pkA-t2:#015F6A;--pkA-tb:#E6F3F4;--pkA-t3:#CFE7EA;--pkA-ink:#101415;--pkA-g1:#2B3235;--pkA-g2:#5E686C;--pkA-g3:#8C969A;--pkA-g4:#B9C1C4;--pkA-line:#E3E8E8;--pkA-soft:#F4F6F5;--pkA-font:Manrope,"Manrope Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+select.pkA-native{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;overflow:hidden!important}
+.pkA-pill,.pkA-pill *,.pkA-pop,.pkA-pop *{box-sizing:border-box}
+.pkA-pill{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:8px;height:38px;max-width:100%;min-width:0;padding:0 11px 0 5px;margin:0;border-radius:999px;background:var(--pkA-bg);border:1.5px solid var(--pkA-line);box-shadow:0 1px 2px rgba(16,20,21,.04),0 2px 10px rgba(16,20,21,.04);font-family:var(--pkA-font);font-size:13.5px;font-weight:700;line-height:1.2;color:var(--pkA-ink);text-align:left;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s;letter-spacing:0;text-transform:none;white-space:nowrap}
+.pkA-pill:hover{border-color:var(--pkA-t3)}
+.pkA-pill:focus{outline:none}
+.pkA-pill:focus-visible{border-color:var(--pkA-t);box-shadow:0 0 0 4px rgba(1,119,133,.16)}
+.pkA-pill[aria-expanded="true"]{border-color:var(--pkA-t);box-shadow:0 0 0 4px rgba(1,119,133,.12)}
+.pkA-pill[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.pkA-pill[hidden]{display:none!important}
+.pkA-pill .pkA-bi{width:28px;height:28px;flex:none;border-radius:50%;background:var(--pkA-tb);color:var(--pkA-t);display:grid;place-items:center;transition:background .15s,color .15s}
+.pkA-pill[aria-expanded="true"] .pkA-bi{background:var(--pkA-t);color:#fff}
+.pkA-pill svg{width:15px;height:15px;display:block;flex:none}
+.pkA-pill .pkA-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.pkA-pill .pkA-tx small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pkA-g3);line-height:1.1;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis}
+.pkA-pill .pkA-tx b{display:block;font-weight:800;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.pkA-pill .pkA-tx b.pkA-ph{color:var(--pkA-g3);font-weight:700}
+.pkA-pill .pkA-cv{flex:none;color:var(--pkA-g2);margin-left:2px;transition:transform .15s}
+.pkA-pill[aria-expanded="true"] .pkA-cv{transform:rotate(180deg);color:var(--pkA-t)}
+.pkA-pill.pkA-lg{height:46px;padding:0 13px 0 6px;font-size:14.5px;gap:10px}
+.pkA-pill.pkA-lg .pkA-bi{width:34px;height:34px}
+.pkA-pill.pkA-c{height:32px;padding:0 9px 0 12px;font-size:13px;gap:6px;box-shadow:none}
+.pkA-pill.pkA-c .pkA-tx small{display:none}
+.pkA-pill.pkA-block{display:flex;width:100%}
+.pkA-pill.pkA-tight{padding-left:13px}.pkA-pill.pkA-tight .pkA-bi{display:none}
+/* a select that sat inside its own styled box (icon + select): the box steps back, the pill takes its place */
+.pkA-wrap{border-color:transparent!important;background:transparent!important;box-shadow:none!important;padding:0!important;gap:0!important;min-height:0!important;height:auto!important}
+.pkA-wrap>svg,.pkA-wrap>i,.pkA-wrap>img{display:none!important}
+.pkA-wrap::before,.pkA-wrap::after{display:none!important}
+/* popover */
+.pkA-shade{position:fixed;inset:0;z-index:2147482990;background:rgba(16,20,21,.28);opacity:0;transition:opacity .18s}
+.pkA-shade.pkA-in{opacity:1}
+.pkA-pop{position:fixed;z-index:2147483000;display:flex;flex-direction:column;background:var(--pkA-bg);border-radius:20px;box-shadow:0 30px 80px rgba(16,20,21,.20),0 0 0 1px rgba(16,20,21,.06);overflow:hidden;font-family:var(--pkA-font);color:var(--pkA-ink);font-size:14px;line-height:1.3;text-align:left;opacity:0;transform:translateY(-4px) scale(.985);transform-origin:top left;transition:opacity .14s,transform .14s;letter-spacing:0;text-transform:none}
+.pkA-pop.pkA-up{transform-origin:bottom left;transform:translateY(4px) scale(.985)}
+.pkA-pop.pkA-in{opacity:1;transform:none}
+.pkA-pop .pkA-sh{display:none}
+.pkA-pop .pkA-ps{flex:none;display:flex;align-items:center;gap:9px;margin:12px 12px 6px;height:42px;padding:0 12px;border-radius:14px;background:var(--pkA-soft);color:var(--pkA-g3);border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.pkA-pop .pkA-ps:focus-within{border-color:var(--pkA-t3);background:var(--pkA-bg)}
+.pkA-pop .pkA-ps svg{width:16px;height:16px;flex:none}
+.pkA-pop .pkA-ps input{flex:1;min-width:0;height:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:600 14.5px/1 var(--pkA-font);color:var(--pkA-ink);-webkit-appearance:none;appearance:none}
+.pkA-pop .pkA-ps input::placeholder{color:var(--pkA-g3);font-weight:500}
+.pkA-pop .pkA-ps .pkA-clr{border:0;background:transparent;color:var(--pkA-g3);font:700 18px/1 var(--pkA-font);cursor:pointer;padding:4px;display:none}
+.pkA-pop .pkA-ps.pkA-has .pkA-clr{display:block}
+.pkA-pop .pkA-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 0 8px;outline:none}
+.pkA-pop .pkA-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--pkA-g3);padding:12px 18px 5px}
+.pkA-pop .pkA-gh em{font-style:normal;font-weight:800;letter-spacing:0;color:var(--pkA-g4)}
+.pkA-pop .pkA-it{display:flex;align-items:center;gap:10px;min-height:38px;margin:0 6px;padding:7px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--pkA-g1);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pkA-pop .pkA-it .pkA-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkA-pop .pkA-it .pkA-ck{width:18px;height:18px;flex:none;color:var(--pkA-t);visibility:hidden}
+.pkA-pop .pkA-it .pkA-ck svg{width:18px;height:18px;display:block}
+.pkA-pop .pkA-it .pkA-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--pkA-g4)}
+.pkA-pop .pkA-it.pkA-act{background:var(--pkA-soft)}
+.pkA-pop .pkA-it.pkA-sel{background:var(--pkA-tb);color:var(--pkA-t2);font-weight:700}
+.pkA-pop .pkA-it.pkA-sel .pkA-ck{visibility:visible}
+.pkA-pop .pkA-it.pkA-sel .pkA-dot{background:var(--pkA-t)}
+.pkA-pop .pkA-it.pkA-sel.pkA-act{box-shadow:inset 0 0 0 1.5px var(--pkA-t3)}
+.pkA-pop .pkA-it.pkA-dis{color:var(--pkA-g4);cursor:default}
+.pkA-pop .pkA-it.pkA-all{margin:2px 10px 4px;padding:10px 14px;border-radius:14px;background:var(--pkA-soft);color:var(--pkA-ink);font-weight:800}
+.pkA-pop .pkA-it.pkA-all.pkA-sel{background:var(--pkA-ink);color:#fff}
+.pkA-pop .pkA-it.pkA-all.pkA-sel .pkA-ck{color:#fff}
+.pkA-pop .pkA-it.pkA-all.pkA-act{box-shadow:inset 0 0 0 1.5px var(--pkA-t3)}
+.pkA-pop .pkA-it mark{background:transparent;color:var(--pkA-t);font-weight:800}
+.pkA-pop .pkA-none{padding:18px;text-align:center;color:var(--pkA-g3);font-weight:600;font-size:13.5px}
+.pkA-pop .pkA-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap;border-top:1px solid var(--pkA-line);padding:10px 18px;font-size:12px;color:var(--pkA-g3);font-weight:600}
+.pkA-pop .pkA-foot kbd{font:700 11px var(--pkA-font);color:var(--pkA-g2);background:var(--pkA-soft);border-radius:6px;padding:1px 6px}
+/* footer added to an app's own picker (e.g. My Tasks) */
+.pkA-xfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap;border-top:1px solid var(--pkA-line);margin:8px -6px -8px;padding:10px 18px;font:600 12px var(--pkA-font);color:var(--pkA-g3)}
+.pkA-xfoot kbd{font:700 11px var(--pkA-font);color:var(--pkA-g2);background:var(--pkA-soft);border-radius:6px;padding:1px 6px}
+.as-sheet>.pkA-xfoot{display:none}
+@media (pointer:coarse){.pkA-xfoot .pkA-keys{display:none}}
+/* month grid */
+.pkA-pop .pkA-yr{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px 18px;font-weight:800;font-size:15px}
+.pkA-pop .pkA-yr button{width:32px;height:32px;border-radius:50%;border:1px solid var(--pkA-line);background:var(--pkA-bg);color:var(--pkA-g2);display:inline-grid;place-items:center;cursor:pointer;margin-left:6px;padding:0}
+.pkA-pop .pkA-yr button[disabled]{opacity:.35;cursor:default}
+.pkA-pop .pkA-yr svg{width:15px;height:15px}
+.pkA-pop .pkA-mg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 14px 8px}
+.pkA-pop .pkA-mg .pkA-it{margin:0;justify-content:center;text-align:center;padding:10px 0;min-height:40px;background:var(--pkA-soft);font-weight:700;font-size:13.5px}
+.pkA-pop .pkA-mg .pkA-it .pkA-ck{display:none}
+.pkA-pop .pkA-mg .pkA-it.pkA-sel{background:var(--pkA-ink);color:#fff}
+.pkA-pop .pkA-mg .pkA-it.pkA-act{box-shadow:inset 0 0 0 2px var(--pkA-t)}
+.pkA-pop .pkA-mg .pkA-it.pkA-dis{background:var(--pkA-bg);border:1px dashed var(--pkA-line);color:var(--pkA-g4)}
+.pkA-pop .pkA-qp{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 10px}
+.pkA-pop .pkA-qp .pkA-it{margin:0;min-height:0;padding:7px 12px;border-radius:999px;border:1px solid var(--pkA-line);background:var(--pkA-bg);font-size:12.5px;font-weight:800}
+.pkA-pop .pkA-qp .pkA-it .pkA-ck{display:none}
+.pkA-pop .pkA-qp .pkA-it.pkA-sel{background:var(--pkA-tb);border-color:var(--pkA-t3);color:var(--pkA-t2)}
+.pkA-pop .pkA-qp .pkA-it.pkA-act{box-shadow:0 0 0 2px var(--pkA-t3)}
+.pkA-pop .pkA-qp.pkA-qtop{padding:2px 12px 6px}
+/* touch (phones + iPad): bigger targets, 16px search so iOS does not zoom */
+.pkA-touch .pkA-it{min-height:44px}
+.pkA-touch .pkA-ps input{font-size:16px}
+.pkA-touch .pkA-mg .pkA-it{min-height:44px}
+/* phone: bottom sheet */
+.pkA-pop.pkA-sheet{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-height:min(80vh,640px);border-radius:24px 24px 0 0;transform:translateY(24px);transform-origin:bottom center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -24px 70px rgba(16,20,21,.22)}
+.pkA-pop.pkA-sheet.pkA-in{transform:none}
+.pkA-pop.pkA-sheet .pkA-grab{width:42px;height:5px;border-radius:9px;background:var(--pkA-line);margin:9px auto 0;flex:none}
+.pkA-pop.pkA-sheet .pkA-sh{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 2px 20px}
+.pkA-pop.pkA-sheet .pkA-sh h3{margin:0;font:800 18px/1.2 var(--pkA-font);color:var(--pkA-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkA-pop.pkA-sheet .pkA-sh button{width:36px;height:36px;flex:none;border-radius:50%;border:0;background:var(--pkA-soft);color:var(--pkA-g1);display:grid;place-items:center;cursor:pointer;padding:0}
+.pkA-pop.pkA-sheet .pkA-sh button svg{width:16px;height:16px}
+.pkA-pop.pkA-sheet .pkA-it{min-height:48px;font-size:15px}
+.pkA-pop.pkA-sheet .pkA-mg .pkA-it,.pkA-pop.pkA-sheet .pkA-qp .pkA-it{min-height:44px;font-size:14px}
+.pkA-pop.pkA-sheet .pkA-qp .pkA-it{min-height:36px}
+.pkA-pop.pkA-sheet .pkA-foot{display:none}
+/* dark look (apps that have one: html[data-theme=dark] / .dark) */
+html[data-theme="dark"],html.dark,body.dark,html[data-theme="dark"] body{--pkA-bg:#1B2224;--pkA-ink:#EEF2F2;--pkA-g1:#D5DCDD;--pkA-g2:#A7B1B3;--pkA-g3:#869093;--pkA-g4:#5D686B;--pkA-line:#2E383B;--pkA-soft:#252E31;--pkA-tb:rgba(1,119,133,.24);--pkA-t2:#7FD3DC;--pkA-t3:#1E5F67}
+html[data-theme="dark"] .pkA-pop .pkA-it.pkA-all.pkA-sel,html.dark .pkA-pop .pkA-it.pkA-all.pkA-sel,body.dark .pkA-pop .pkA-it.pkA-all.pkA-sel,html[data-theme="dark"] .pkA-pop .pkA-mg .pkA-it.pkA-sel{background:var(--pkA-t);color:#fff}
+@media (prefers-reduced-motion:reduce){.pkA-pop,.pkA-shade,.pkA-pill,.pkA-pill .pkA-cv{transition:none}}
+@media print{.pkA-pop,.pkA-shade{display:none!important}.pkA-pill{box-shadow:none;border-color:#ccc}}

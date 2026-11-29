@@ -1,0 +1,103 @@
+/* Relaxtay Play admin: iPhone/iPad Settings look (Nov 8 2026). Brand teal #017785, black, white, Manrope. Only used under body.ios-on */
+body.ios-on{background:#f2f2f7}
+body.ios-on .top{background:rgba(242,242,247,.92)}
+body.ios-on main.page{padding-top:0}
+.ios{--tl:#017785;--sep:rgba(60,60,67,.18);--lab2:rgba(60,60,67,.6);display:flex;gap:28px;align-items:flex-start;font-family:Manrope,system-ui,-apple-system,sans-serif;color:#000;padding:8px 0 calc(90px + env(safe-area-inset-bottom,0px))}
+.ios *{-webkit-tap-highlight-color:transparent}
+.ios-col{flex:1;min-width:0;max-width:720px;margin:0 auto}
+.ios-narrow{max-width:460px}
+.ios-side{position:sticky;top:76px;width:230px;flex:none;background:#fff;border-radius:14px;padding:8px;display:none;max-height:calc(100vh - 96px);overflow:auto}
+.ios-sbt{font-weight:800;font-size:22px;padding:8px 10px 10px}
+.ios-side a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:10px;color:#000;text-decoration:none;font-weight:600;font-size:16px}
+.ios-side a:active,.ios-side a:hover{background:#e9f4f5;color:var(--tl)}
+.ios-badge{background:#ff3b30;color:#fff;border-radius:10px;font-size:13px;font-weight:700;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+@media (min-width:760px){.ios-side{display:block}.ios{padding-top:18px}}
+.ios-lt{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-.02em;margin:6px 4px 14px;color:#000}
+.ios-sec{margin:0 0 26px}
+.ios-h{font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--lab2);margin:0 16px 7px}
+.ios-f{font-size:13px;line-height:1.4;color:var(--lab2);margin:7px 16px 0;font-weight:500}
+.ios-grp{background:#fff;border-radius:12px;overflow:hidden}
+.ios-id{margin-bottom:26px}
+.ios-row{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 16px;background:#fff;width:100%;border:0;text-align:left;font-size:17px}
+.ios-row+.ios-row::before,.ios-grp>div>.ios-row+.ios-row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+#hpl>.ios-row::before,#hsl>.ios-row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.ios-t{flex:1;min-width:0}
+.ios-t b{display:block;font-weight:600;font-size:17px;line-height:1.25;color:#000}
+.ios-t small{display:block;font-size:13.5px;color:var(--lab2);margin-top:2px;font-weight:500;line-height:1.3}
+.ios-small .ios-t b{font-size:14.5px;font-weight:600}
+.ios-pad{padding-top:10px;padding-bottom:10px}
+.ios-pad2{padding:14px 16px}
+.ios-val{color:var(--lab2);font-size:16px;font-weight:600;white-space:nowrap}
+.ios-red{color:#d70015}.ios-green{color:#1e8e3e}
+.ios-mini{font-size:12px;color:var(--lab2);font-weight:600;white-space:nowrap}
+/* switch */
+.ios-sw{flex:none;width:51px;height:31px;border-radius:16px;border:0;background:#e9e9eb;position:relative;padding:0;transition:background .2s;cursor:pointer;touch-action:manipulation}
+.ios-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .22s cubic-bezier(.3,.7,.4,1)}
+.ios-sw.on{background:var(--tl)}.ios-sw.on i{transform:translateX(20px)}
+/* stepper */
+.ios-stp{flex:none;display:flex;align-items:center;background:#eeeef0;border-radius:9px;height:36px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ios-stp button{width:48px;height:36px;border:0;background:transparent;font-size:24px;line-height:1;color:#000;font-weight:500;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation}
+.ios-stp button:active{background:#d9d9de}
+.ios-stp button:first-child{border-radius:9px 0 0 9px}.ios-stp button:last-child{border-radius:0 9px 9px 0}
+.ios-stp button:disabled{color:#c4c4c8}
+.ios-stp output{min-width:64px;text-align:center;font-weight:700;font-size:16px;color:var(--tl);border-left:.5px solid #cfcfd4;border-right:.5px solid #cfcfd4;line-height:22px;font-variant-numeric:tabular-nums}
+/* segmented */
+.ios-seg{display:flex;flex:1;background:#eeeef0;border-radius:9px;padding:2px;gap:2px;min-width:0}
+.ios-row .ios-seg{flex:0 1 330px}
+.ios-pad .ios-seg{flex:1}
+.ios-seg button{flex:1;border:0;background:transparent;border-radius:7px;min-height:34px;font-weight:600;font-size:15px;color:#000;padding:0 8px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.ios-seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);color:var(--tl);font-weight:700}
+/* misc controls */
+.ios-sel{flex:0 1 auto;max-width:56%;border:0;background:transparent;color:var(--lab2);font-size:16px;font-weight:600;text-align:right;direction:rtl;padding:6px 0;-webkit-appearance:none;appearance:none}
+.ios-act{color:var(--tl);font-weight:600;cursor:pointer;justify-content:flex-start}
+.ios-act:disabled{color:var(--lab2)}
+.ios-act:active{background:#e5e5ea}
+.ios-link{border:0;background:none;color:var(--tl);font-weight:700;font-size:16px;padding:8px 2px;cursor:pointer}
+.ios-pill{border:0;background:var(--tl);color:#fff;font-weight:700;font-size:14.5px;border-radius:16px;min-height:34px;padding:0 14px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.ios-pill.ghost{background:#e6f2f3;color:var(--tl)}
+.ios-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ios-in{width:130px;border:0;background:#eeeef0;border-radius:9px;height:36px;padding:0 12px;font-size:16px}
+.ios-app{width:58px;height:58px;border-radius:13px;overflow:hidden;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+.ios-app img{width:100%;height:100%;display:block}
+.ios-app.big{width:84px;height:84px;border-radius:19px;margin:0 auto 6px;display:block}
+.ios-id .ios-row{min-height:84px}
+.ios-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:.5px solid var(--sep)}
+.ios-stats div{padding:10px 8px;text-align:center}.ios-stats div+div{border-left:.5px solid var(--sep)}
+.ios-stats b{display:block;font-size:20px;font-weight:800;color:var(--tl)}.ios-stats small{font-size:12px;color:var(--lab2);font-weight:600}
+.ios-gi{width:34px;height:34px;border-radius:8px;overflow:hidden;flex:none;display:block}
+.ios-gi svg,.ios-gi img{width:100%;height:100%;display:block}
+.ios-prev{padding:4px 16px 14px;background:#fff;position:relative}
+.ios-prev::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.ios-pv-big{background:#e9f4f5;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:16px;font-weight:600;color:#000}
+.ios-pv-big b{color:var(--tl);font-size:20px;font-weight:800}
+.ios-pv-sub{font-size:13px;color:var(--lab2);margin-top:8px;font-weight:600}
+.ios-search{display:flex;align-items:center;background:#eeeef0;border-radius:10px;height:38px;padding:0 12px;flex:1}
+.ios-search input{border:0;background:transparent;flex:1;font-size:16px;outline:none;min-width:0}
+.ios-req .ios-t small{white-space:normal}
+.ios-skel{height:180px;border-radius:12px;background:linear-gradient(90deg,#fff,#f7f7f9,#fff);margin:18px 0}
+/* sign-in */
+.ios-lockhead{padding:20px 0 10px}
+.ios-field{gap:10px}.ios-field span{width:92px;flex:none;font-weight:600}
+.ios-field input{flex:1;min-width:0;border:0;font-size:17px;padding:8px 0;outline:none;background:transparent}
+.ios-big{display:block;width:100%;margin:14px 0 26px;min-height:50px;border:0;border-radius:12px;background:var(--tl);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.ios-big:disabled{opacity:.6}
+.ios-err{color:#d70015;font-size:14px;font-weight:600;margin:8px 16px 0;min-height:1em}
+.ios-pinbox{padding:16px}
+@media (max-width:420px){.ios-row{padding-left:14px;padding-right:12px}.ios-t b{font-size:16px}.ios-stp button{width:42px}.ios-stp output{min-width:56px}.ios-lt{font-size:30px}
+ .ios-row:has(.ios-seg){flex-wrap:wrap}.ios-row .ios-seg{flex:1 1 100%}.ios-in{width:110px}}
+
+/* kiosk-20261108: Tablet lock section */
+.ios-tab .ios-tabic{width:40px;height:40px;border-radius:10px;background:#017785;display:grid;place-items:center;flex:none;margin-right:12px}
+.ios-tab .ios-tabic.blk{background:#000}
+.ios-tab a.ios-pill{display:inline-flex;align-items:center;text-decoration:none;min-height:40px;font-size:15px}
+.ios-steps{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:s;width:100%}
+.ios-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4;color:#1c1c1e}
+.ios-steps li>span{flex:none;width:26px;height:26px;border-radius:13px;background:#e6f2f3;color:#017785;font-weight:800;font-size:14px;display:grid;place-items:center}
+.ios-steps li>div{padding-top:2px;min-width:0}
+.ios-steps code{display:inline-block;margin-top:4px;background:#eeeef0;border-radius:6px;padding:3px 7px;font-size:12.5px;word-break:break-all}
+.ios-steps .ios-link{font-size:15px;padding:0;min-height:0}
+.ios-note{margin:12px 0 2px;font-size:14px;color:rgba(60,60,67,.75)}
+.ios-row.ios-pad{flex-wrap:wrap}
+/* kidscolors-20261108 */
+.ios-kc{flex-wrap:wrap;gap:10px}.ios-kc .ios-seg{flex:0 0 auto}
+@media (max-width:560px){.ios-kc .ios-seg{width:100%}.ios-kc .ios-seg button{flex:1}}
